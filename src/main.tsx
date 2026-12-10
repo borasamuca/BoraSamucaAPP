@@ -13,7 +13,13 @@ createRoot(document.getElementById('root')!).render(
 )
 
 // PWA: registra o service worker apenas em produção.
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// Na pré-visualização, caixas de confirmação do navegador são bloqueadas: confirma automaticamente.
+if (import.meta.env.VITE_PREVIEW === '1') {
+  window.confirm = () => true
+  window.prompt = (_m?: string, d?: string) => d ?? ''
+}
+
+if ('serviceWorker' in navigator && import.meta.env.PROD && import.meta.env.VITE_PREVIEW !== '1') {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => { /* instalação opcional */ })
   })

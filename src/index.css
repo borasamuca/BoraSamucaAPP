@@ -24,7 +24,7 @@
   html { -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-areia text-grafite font-sans antialiased;
-    background-image: url("/topo.svg");
+    background-image: url("./assets/topo.svg");
     background-size: 640px;
     background-attachment: fixed;
   }

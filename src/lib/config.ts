@@ -7,5 +7,8 @@ export const config = {
   siteUrl: ((env.VITE_SITE_URL as string | undefined)?.trim() || 'https://borasamuca.com.br').replace(/\/$/, ''),
 }
 
+/** Build de pré-visualização (página dentro do Claude): roteamento em memória, sem service worker. */
+export const isPreviewBuild = env.VITE_PREVIEW === '1'
+
 /** Sem Supabase configurado, o app roda em modo demonstração (dados no navegador). */
 export const isDemoMode = !config.supabaseUrl || !config.supabaseAnonKey

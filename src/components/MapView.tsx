@@ -3,6 +3,7 @@ import L from 'leaflet'
 import { useEffect, useMemo } from 'react'
 import { MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents, CircleMarker, ZoomControl } from 'react-leaflet'
 import { tileLayer } from '../lib/maps'
+import { isPreviewBuild } from '../lib/config'
 import type { Coordenada } from '../types'
 
 export type MapStyle = 'mapa' | 'satelite'
@@ -120,6 +121,11 @@ export function MapView({
           </>
         )}
       </MapContainer>
+      {isPreviewBuild && (
+        <p className="pointer-events-none absolute bottom-2 left-1/2 z-[450] w-max max-w-[90%] -translate-x-1/2 rounded-full bg-grafite/80 px-3 py-1 text-center text-[11px] font-semibold text-areia-50">
+          Pré-visualização: o fundo do mapa aparece quando o app estiver no ar
+        </p>
+      )}
     </div>
   )
 }

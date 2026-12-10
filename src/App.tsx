@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, createMemoryRouter, RouterProvider } from 'react-router-dom'
+import { isPreviewBuild } from './lib/config'
 import { Layout } from './components/Layout'
 import { Spinner } from './components/States'
 import Home from './pages/Home'
@@ -27,7 +28,7 @@ const AdminRoot = lazy(() => import('./admin/AdminRoot'))
 
 const S = ({ children }: { children: React.ReactNode }) => <Suspense fallback={<Spinner />}>{children}</Suspense>
 
-const router = createBrowserRouter([
+const routes = [
   {
     element: <Layout />,
     errorElement: <RouteError />,
@@ -50,7 +51,9 @@ const router = createBrowserRouter([
     ],
   },
   { path: '/admin/*', element: <S><AdminRoot /></S>, errorElement: <RouteError /> },
-])
+]
+
+const router = isPreviewBuild ? createMemoryRouter(routes) : createBrowserRouter(routes)
 
 function RouteError() {
   return (

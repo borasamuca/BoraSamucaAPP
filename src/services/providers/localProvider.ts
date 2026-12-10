@@ -7,7 +7,7 @@
  */
 import { seedArtigos, seedCategorias, seedConfiguracoes, seedDestinos, seedRotas } from '../../data/seed'
 import { blobToDataUrl, compressImage } from '../../lib/image'
-import { KEYS, readJSON, writeJSON } from '../../lib/storage'
+import { KEYS, readJSON } from '../../lib/storage'
 import type { Artigo, Categoria, Configuracoes, Destino, Rota } from '../../types'
 import { filterArtigos, filterDestinos, filterRotas, uniqSorted } from '../filters'
 import type { AdminEntityMap, AdminSession, AdminTable, DataProvider } from '../types'
@@ -34,10 +34,22 @@ function db(): DemoDb {
   return cache
 }
 function persist() {
-  if (!writeJSON(KEYS.demoDb, cache)) {
-    throw new Error('O armazenamento do navegador está cheio. No modo demonstração, use imagens menores ou restaure os dados de exemplo.')
+  try {
+    localStorage.setItem(KEYS.demoDb, JSON.stringify(cache))
+  } catch (e) {
+    // Sem armazenamento disponível: os dados ficam só na memória desta aba.
+    if ((e as DOMException)?.name === 'QuotaExceededError') {
+      throw new Error('O armazenamento do navegador está cheio. No modo demonstração, use imagens menores ou restaure os dados de exemplo.')
+    }
   }
 }
+
+const ss = {
+  get: (k: string) => { try { return sessionStorage.getItem(k) } catch { return memSession } },
+  set: (k: string, v: string) => { memSession = v; try { sessionStorage.setItem(k, v) } catch { /* sem armazenamento */ } },
+  del: (k: string) => { memSession = null; try { sessionStorage.removeItem(k) } catch { /* sem armazenamento */ } },
+}
+let memSession: string | null = null
 
 const delay = <T,>(v: T, ms = 120) => new Promise<T>((r) => setTimeout(() => r(v), ms))
 const pub = <T extends { status: string }>(arr: T[]) => arr.filter((x) => x.status === 'publicado')
@@ -48,7 +60,7 @@ export function resetDemoData() {
 }
 
 function requireSession() {
-  if (!sessionStorage.getItem(KEYS.demoSession)) throw new Error('Sessão expirada. Entre novamente.')
+  if (!ss.get(KEYS.demoSession)) throw new Error('Sessão expirada. Entre novamente.')
 }
 
 export const localProvider: DataProvider = {
@@ -91,7 +103,7 @@ export const localProvider: DataProvider = {
   getArtigosByIds: (ids) => delay(ids.map((id) => pub(db().artigos).find((a) => a.id === id)).filter((a): a is Artigo => !!a)),
 
   async getSession() {
-    const email = sessionStorage.getItem(KEYS.demoSession)
+    const email = ss.get(KEYS.demoSession)
     return email ? { email, nome: 'Administrador (demo)', isAdmin: true } : null
   },
   async signIn(email, password) {
@@ -99,11 +111,11 @@ export const localProvider: DataProvider = {
     if (email.trim().toLowerCase() !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) {
       throw new Error('E-mail ou senha incorretos.')
     }
-    sessionStorage.setItem(KEYS.demoSession, DEMO_ADMIN.email)
+    ss.set(KEYS.demoSession, DEMO_ADMIN.email)
     return { email: DEMO_ADMIN.email, nome: 'Administrador (demo)', isAdmin: true } satisfies AdminSession
   },
   async signOut() {
-    sessionStorage.removeItem(KEYS.demoSession)
+    ss.del(KEYS.demoSession)
   },
   async stats() {
     const d = db()
