@@ -56,7 +56,6 @@ export default function Home() {
             </svg>
           </div>
           <SearchBox className="mt-5 md:mt-8 md:max-w-2xl" />
-          <p className="brush mt-4 hidden text-2xl text-oliva md:block">Explore. Descubra. Planeje.</p>
         </div>
       </section>
 
