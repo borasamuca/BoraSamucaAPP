@@ -48,7 +48,7 @@ export default function Home() {
           </div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Bora pra estrada?</h1>
+              <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
               <p className="mt-1 text-[15px] text-grafite/80 md:text-xl">O que você quer descobrir hoje?</p>
             </div>
             <svg viewBox="0 0 80 40" className="h-10 w-20 shrink-0 text-mata md:h-16 md:w-32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
