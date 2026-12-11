@@ -22,9 +22,15 @@ async function fromSupabase(table, cols) {
 
 let destinos, rotas, artigos
 if (SB_URL && SB_KEY) {
-  ;[destinos, rotas, artigos] = await Promise.all([
-    fromSupabase('destinos', 'slug,data_atualizacao'), fromSupabase('rotas', 'slug,data_atualizacao'), fromSupabase('artigos', 'slug,data_atualizacao'),
-  ])
+  try {
+    ;[destinos, rotas, artigos] = await Promise.all([
+      fromSupabase('destinos', 'slug,data_atualizacao'), fromSupabase('rotas', 'slug,data_atualizacao'), fromSupabase('artigos', 'slug,data_atualizacao'),
+    ])
+  } catch (e) {
+    // Banco fora do ar não pode derrubar a publicação: gera o sitemap só com as páginas fixas.
+    console.warn(`[sitemap] Não consegui ler o Supabase (${e.message}). Gerando só as páginas fixas.`)
+    ;[destinos, rotas, artigos] = [[], [], []]
+  }
 } else {
   const s = await loadSeed()
   ;[destinos, rotas, artigos] = [s.seedDestinos, s.seedRotas, s.seedArtigos].map((l) => l.filter((x) => x.status === 'publicado'))
