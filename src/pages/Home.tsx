@@ -72,9 +72,9 @@ export default function Home() {
             <div className="grid gap-4 lg:grid-cols-3">
               <div className="lg:col-span-2"><FeaturedCard d={hero} cat={catById.get(hero.categoria_id ?? '')} eager /></div>
               {restFeatured.length > 0 && (
-                <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-rows-3 lg:overflow-visible lg:px-0">
-                  {restFeatured.slice(0, 3).map((d) => (
-                    <div key={d.id} className="w-[78vw] max-w-sm shrink-0 snap-start lg:w-auto lg:max-w-none">
+                <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-rows-2 lg:gap-4 lg:overflow-visible lg:px-0">
+                  {restFeatured.slice(0, 2).map((d) => (
+                    <div key={d.id} className="w-[78vw] max-w-sm shrink-0 snap-start lg:h-full lg:min-h-0 lg:w-auto lg:max-w-none">
                       <FeaturedCard d={d} cat={catById.get(d.categoria_id ?? '')} compact />
                     </div>
                   ))}
@@ -113,7 +113,7 @@ export default function Home() {
           ) : rotas.data.length === 0 ? (
             <EmptyState title="Nenhuma rota publicada ainda" />
           ) : (
-            <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+            <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
               {rotas.data.slice(0, 6).map((r) => <RouteCard key={r.id} r={r} wide />)}
             </div>
           )}

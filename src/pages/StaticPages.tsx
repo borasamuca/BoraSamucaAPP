@@ -12,7 +12,7 @@ export function About() {
   return (
     <>
       <Seo title="Sobre o BoraSamuca" description={cfg.descricao} />
-      <PageHeader title="Sobre o BoraSamuca" />
+      <PageHeader title="Sobre o BoraSamuca" narrow />
       <div className="container-page mt-6 max-w-3xl">
         <div className="rounded-3xl bg-mata p-7 text-center text-areia-50 shadow-card md:p-10">
           <Logo variant="light" className="mx-auto h-16 md:h-20" />
@@ -43,7 +43,7 @@ export function LegalPage({ kind }: { kind: 'privacidade' | 'termos' }) {
   return (
     <>
       <Seo title={title} />
-      <PageHeader title={title} />
+      <PageHeader title={title} narrow />
       <div className="container-page mt-6 max-w-3xl">
         {html ? <SafeHtml html={html} className="prose-bs" /> : <EmptyState title="Conteúdo em preparação" />}
       </div>

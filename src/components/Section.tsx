@@ -15,9 +15,10 @@ export function SectionHeader({ title, to, linkLabel = 'Ver todos', id }: { titl
 }
 
 /** Cabeçalho das páginas internas, com montanha decorativa (como nas telas de referência). */
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, children, narrow }: { title: string; subtitle?: string; children?: React.ReactNode; narrow?: boolean }) {
+  // narrow: páginas de coluna estreita (max-w-3xl), para o título alinhar com as caixas abaixo
   return (
-    <div className="container-page pt-6 md:pt-10">
+    <div className={'container-page pt-6 md:pt-10' + (narrow ? ' max-w-3xl' : '')}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-mata md:text-4xl">{title}</h1>
