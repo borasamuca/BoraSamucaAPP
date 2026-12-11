@@ -124,18 +124,19 @@ export function ArticleRow({ a, cat }: { a: Artigo; cat?: Categoria }) {
   )
 }
 
-/** Card de artigo com título sobre a imagem (seção "Dicas de viagem" no Início). */
+/** Card de dica com título sobre a imagem, no mesmo tamanho dos destaques menores do Início. */
 export function ArticleOverlayCard({ a, cat }: { a: Artigo; cat?: Categoria }) {
   return (
-    <Link to={`/dicas/${a.slug}`} className="group relative block aspect-[16/8] overflow-hidden rounded-2xl shadow-card">
-      <Img image={a.imagem_de_capa} seed={a.id} icon={cat?.icone} label={a.titulo} className="transition duration-500 group-hover:scale-[1.03]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-grafite/85 via-grafite/40 to-transparent" />
-      <div className="absolute inset-0 flex items-end justify-between gap-3 p-4">
-        <div className="max-w-[75%] text-white">
+    <Link to={`/dicas/${a.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl shadow-card sm:aspect-[16/10]">
+      <Img image={a.imagem_de_capa} seed={a.id} icon={cat?.icone} label={a.titulo} className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-grafite/85 via-grafite/15 to-transparent" />
+      {a.demo && <DemoBadge className="absolute left-3 top-3" />}
+      <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4">
+        <div className="min-w-0 flex-1 text-white">
           {cat && <p className="text-[11px] font-bold uppercase tracking-wider text-sol">{cat.nome}</p>}
-          <h3 className="mt-1 text-lg font-bold leading-tight">{a.titulo}</h3>
+          <h3 className="mt-1 line-clamp-2 text-xl font-bold leading-tight lg:text-base">{a.titulo}</h3>
         </div>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-white/80 text-white" aria-hidden><IconArrowRight size={16} /></span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sol text-grafite transition group-hover:translate-x-0.5" aria-hidden><IconArrowRight size={20} /></span>
       </div>
     </Link>
   )

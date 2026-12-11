@@ -121,14 +121,18 @@ export default function Home() {
         <section aria-labelledby="dicas">
           <SectionHeader id="dicas" title="Dicas de viagem" to="/dicas" />
           {artigos.error ? <ErrorState error={artigos.error} onRetry={artigos.reload} /> : !artigos.data ? (
-            <div className="grid gap-4 md:grid-cols-2"><SkeletonCard className="aspect-[16/8]" /><SkeletonCard className="hidden aspect-[16/8] md:block" /></div>
+            <div className="grid gap-4 lg:grid-cols-3"><SkeletonCard className="aspect-[16/10]" /><SkeletonCard className="hidden aspect-[16/10] lg:block" /><SkeletonCard className="hidden aspect-[16/10] lg:block" /></div>
           ) : (() => {
             const { chosen, recent } = artigos.data
             const list = [...chosen, ...recent.filter((a) => !chosen.some((c) => c.id === a.id))].slice(0, 4)
             if (!list.length) return <EmptyState title="Nenhuma dica publicada ainda" />
             return (
-              <div className="grid gap-4 md:grid-cols-2">
-                {list.map((a) => <ArticleOverlayCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}
+              <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+                {list.map((a, i) => (
+                  <div key={a.id} className={'w-[78vw] max-w-sm shrink-0 snap-start lg:w-auto lg:max-w-none' + (i === 3 ? ' lg:hidden' : '')}>
+                    <ArticleOverlayCard a={a} cat={catById.get(a.categoria_id ?? '')} />
+                  </div>
+                ))}
               </div>
             )
           })()}

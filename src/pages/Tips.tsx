@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArticleRow } from '../components/Cards'
+import { ArticleOverlayCard } from '../components/Cards'
 import { CategoryIcon } from '../components/CategoryIcon'
 import { IconArrowRight, IconCompass } from '../components/Icons'
 import { PageHeader } from '../components/Section'
@@ -54,12 +54,12 @@ export default function Tips() {
 
         <div className="mt-5" aria-live="polite">
           {error ? <ErrorState error={error} onRetry={() => load(1)} /> : loading ? (
-            <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="h-28" />)}</div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <SkeletonCard key={i} className="aspect-[16/10]" />)}</div>
           ) : items.length === 0 ? (
             <EmptyState title="Nenhuma dica nesta categoria ainda" text="Novos conteúdos são publicados pela equipe do BoraSamuca." />
           ) : (
             <>
-              <div className="grid gap-3 lg:grid-cols-2">{items.map((a) => <ArticleRow key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}</div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((a) => <ArticleOverlayCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}</div>
               {items.length < total && <div className="mt-5 flex justify-center">{more ? <Spinner /> : <button onClick={() => load(page + 1)} className="btn-ghost">Carregar mais dicas</button>}</div>}
             </>
           )}
