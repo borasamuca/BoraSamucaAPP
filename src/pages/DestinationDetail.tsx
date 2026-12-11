@@ -97,9 +97,11 @@ export default function DestinationDetail() {
             {/* Sobre */}
             <section className="mt-7" aria-labelledby="sobre">
               <h2 id="sobre" className="section-title">Sobre o local</h2>
-              <div className={'relative mt-2 text-[15.5px] leading-7 text-grafite/85 ' + (!expanded && long ? 'max-h-48 overflow-hidden' : '')}>
+              <div
+                className={'mt-2 text-[15.5px] leading-7 text-grafite/85 ' + (!expanded && long ? 'max-h-48 overflow-hidden' : '')}
+                style={!expanded && long ? { maskImage: 'linear-gradient(to bottom, #000 60%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, #000 60%, transparent)' } : undefined}
+              >
                 {paragraphs.map((p, i) => <p key={i} className="mb-3">{p}</p>)}
-                {!expanded && long && <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-areia to-transparent" />}
               </div>
               {long && (
                 <button onClick={() => setExpanded((e) => !e)} aria-expanded={expanded} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-mata">
