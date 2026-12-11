@@ -111,7 +111,6 @@ const FOOTER_COLS = [
       { to: '/explorar', label: 'Explorar destinos' },
       { to: '/rotas', label: 'Rotas' },
       { to: '/dicas', label: 'Dicas' },
-      { to: '/favoritos', label: 'Favoritos' },
     ],
   },
   {
@@ -128,9 +127,9 @@ function Footer() {
   const { data: cfg } = useConfig()
   const redes = cfg?.redes_sociais ?? {}
   const socials = [
-    { label: 'Instagram', icon: IconInstagram, url: redes.instagram },
-    { label: 'YouTube', icon: IconYoutube, url: redes.youtube },
-    { label: 'TikTok', icon: IconTiktok, url: redes.tiktok },
+    { label: 'Instagram', icon: IconInstagram, url: redes.instagram || 'https://www.instagram.com/borasamuca' },
+    { label: 'YouTube', icon: IconYoutube, url: redes.youtube || 'https://www.youtube.com/@borasamuca' },
+    { label: 'TikTok', icon: IconTiktok, url: redes.tiktok || 'https://www.tiktok.com/@borasamuca' },
     { label: 'Facebook', icon: IconFacebook, url: redes.facebook },
   ].filter((s) => s.url)
 
@@ -139,8 +138,7 @@ function Footer() {
       <div className="container-page grid grid-cols-[1.4fr_1fr_1fr] gap-10 py-12 text-sm">
         <div>
           <Logo variant="light" className="h-12" />
-          <p className="mt-4">© {new Date().getFullYear()} BoraSamuca</p>
-          <p>Bora descobrir o próximo destino.</p>
+          <p className="mt-4">Bora descobrir o próximo destino.</p>
           {socials.length > 0 && (
             <ul className="mt-5 flex gap-2.5">
               {socials.map((s) => (
@@ -156,7 +154,6 @@ function Footer() {
         </div>
         {FOOTER_COLS.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <p className="mb-4 font-bold text-areia-50">{col.title}</p>
             <ul className="space-y-3">
               {col.links.map((l) => (
                 <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
@@ -164,6 +161,9 @@ function Footer() {
             </ul>
           </nav>
         ))}
+      </div>
+      <div className="border-t border-white/10">
+        <p className="container-page py-4 text-center text-xs text-areia-50/50">Desenvolvido por BoraSamuca © {new Date().getFullYear()}</p>
       </div>
     </footer>
   )
