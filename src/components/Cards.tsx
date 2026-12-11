@@ -19,9 +19,9 @@ export function FeaturedCard({ d, cat, eager, compact }: { d: Destino; cat?: Cat
   return (
     <Link to={`/destinos/${d.slug}`} className={'group relative block overflow-hidden rounded-2xl shadow-card ' + (compact ? 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full' : 'aspect-[4/3] sm:aspect-[16/10]')}>
       <Img image={d.imagem_principal} seed={d.id} icon={cat?.icone} label={d.nome} eager={eager}
-        className="transition duration-500 group-hover:scale-[1.03]" />
+        className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-t from-grafite/85 via-grafite/15 to-transparent" />
-      <div className="absolute left-3 right-16 top-3 flex flex-wrap gap-1.5">
+      <div className="absolute left-3 top-3 flex gap-1.5 lg:right-16 lg:flex-wrap">
         {cat && <span className="rounded-full bg-areia-50/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-mata">{cat.nome}</span>}
         {d.demo && <DemoBadge />}
       </div>
