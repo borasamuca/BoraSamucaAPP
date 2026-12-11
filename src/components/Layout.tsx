@@ -2,7 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { isDemoMode } from '../lib/config'
 import { cn } from '../lib/utils'
-import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconPhone, IconTiktok, IconYoutube } from './Icons'
+import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconTiktok, IconYoutube } from './Icons'
 import { useConfig } from '../hooks/useConfig'
 import { Logo } from './Logo'
 import { SearchBox } from './SearchBox'
@@ -127,13 +127,11 @@ const FOOTER_COLS = [
 function Footer() {
   const { data: cfg } = useConfig()
   const redes = cfg?.redes_sociais ?? {}
-  const whatsapp = cfg?.informacoes_de_contato?.whatsapp
   const socials = [
     { label: 'Instagram', icon: IconInstagram, url: redes.instagram },
     { label: 'YouTube', icon: IconYoutube, url: redes.youtube },
     { label: 'TikTok', icon: IconTiktok, url: redes.tiktok },
     { label: 'Facebook', icon: IconFacebook, url: redes.facebook },
-    { label: 'WhatsApp', icon: IconPhone, url: whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '')}` : undefined },
   ].filter((s) => s.url)
 
   return (
@@ -163,9 +161,6 @@ function Footer() {
               {col.links.map((l) => (
                 <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
               ))}
-              {col.title === 'Ajuda' && whatsapp && (
-                <li><a href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-sol">WhatsApp: {whatsapp}</a></li>
-              )}
             </ul>
           </nav>
         ))}

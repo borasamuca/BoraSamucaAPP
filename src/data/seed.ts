@@ -252,7 +252,7 @@ export const seedConfiguracoes: Configuracoes = {
   objetivo: 'Reunir, em um só lugar, informações úteis e verificadas sobre destinos e caminhos do Brasil, começando pelo Maranhão, para que mais gente se sinta segura e animada para pegar a estrada.',
   logo: null,
   redes_sociais: { instagram: 'https://instagram.com/', youtube: 'https://youtube.com/', tiktok: 'https://tiktok.com/' },
-  informacoes_de_contato: { whatsapp: '+55 98 90000-0000' },
+  informacoes_de_contato: {},
   politica_privacidade: `<p>O BoraSamuca não exige cadastro e não coleta dados pessoais dos visitantes.</p>
 <h2>Dados guardados no seu aparelho</h2><p>Seus <strong>favoritos</strong> e <strong>pesquisas recentes</strong> ficam salvos apenas no armazenamento local do seu navegador. Eles não são enviados para nossos servidores e podem ser apagados a qualquer momento pela página de favoritos, pela busca ou limpando os dados do navegador.</p>
 <h2>Localização</h2><p>A sua localização só é usada quando você permite, para centralizar o mapa e mostrar destinos próximos. Ela não é armazenada nem enviada para nós.</p>
