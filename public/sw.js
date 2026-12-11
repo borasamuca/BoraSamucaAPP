@@ -5,8 +5,8 @@
  * Os conteúdos (destinos, rotas, artigos) NÃO são armazenados para uso
  * offline: sem conexão, o app avisa que não consegue carregar os dados.
  */
-const CACHE = 'borasamuca-shell-v1'
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon.svg', '/topo.svg']
+const CACHE = 'borasamuca-shell-v2'
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon.svg', '/favicon.svg', '/brand/logo-grafico-claro.png', '/brand/logo-grafico-escuro.png', '/topo.svg']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))
