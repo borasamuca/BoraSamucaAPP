@@ -27,10 +27,10 @@ export function ImageUpload({ value, onChange, folder, label = 'Imagem principal
   const input = useRef<HTMLInputElement>(null)
   const { busy, error, upload } = useUploader(folder)
   return (
-    <div>
-      <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="@container">
+      <div className="flex flex-col gap-3 @lg:flex-row">
         <button type="button" onClick={() => input.current?.click()} disabled={busy}
-          className="relative grid aspect-[16/10] w-full shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-dashed border-areia-300 bg-areia-50 text-sm text-grafite/60 hover:border-mata sm:w-64"
+          className="relative grid aspect-[16/10] w-full shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-dashed border-areia-300 bg-areia-50 text-sm text-grafite/60 hover:border-mata @lg:w-64"
           aria-label={value ? `Trocar ${label.toLowerCase()}` : `Enviar ${label.toLowerCase()}`}>
           {value?.url ? <img src={value.url} alt="" className="absolute inset-0 h-full w-full object-cover" /> : (
             <span className="flex flex-col items-center gap-1"><IconImage size={28} />{busy ? 'Enviando…' : 'Clique para enviar'}</span>
@@ -38,7 +38,7 @@ export function ImageUpload({ value, onChange, folder, label = 'Imagem principal
           {busy && <span className="absolute inset-0 grid place-items-center bg-white/70 font-semibold">Enviando…</span>}
         </button>
         {value && (
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <label className="block"><span className="label">Texto alternativo (acessibilidade)</span>
               <input className="input" value={value.alt} onChange={(e) => onChange({ ...value, alt: e.target.value })} placeholder="Descreva a imagem" />
             </label>
