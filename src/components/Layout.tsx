@@ -2,7 +2,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { isDemoMode } from '../lib/config'
 import { cn } from '../lib/utils'
-import { IconBulb, IconCompass, IconHeart, IconHome, IconMap, IconMore } from './Icons'
+import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconTiktok, IconYoutube } from './Icons'
+import { useConfig } from '../hooks/useConfig'
 import { Logo } from './Logo'
 import { SearchBox } from './SearchBox'
 import { Toaster } from './Toast'
@@ -102,21 +103,66 @@ export function Layout() {
   )
 }
 
+const FOOTER_COLS = [
+  {
+    title: 'BoraSamuca',
+    links: [
+      { to: '/sobre', label: 'Sobre' },
+      { to: '/explorar', label: 'Explorar destinos' },
+      { to: '/rotas', label: 'Rotas' },
+      { to: '/dicas', label: 'Dicas' },
+    ],
+  },
+  {
+    title: 'Ajuda',
+    links: [
+      { to: '/mais', label: 'Fale conosco' },
+      { to: '/privacidade', label: 'Política de privacidade' },
+      { to: '/termos', label: 'Termos de uso' },
+    ],
+  },
+]
+
 function Footer() {
+  const { data: cfg } = useConfig()
+  const redes = cfg?.redes_sociais ?? {}
+  const socials = [
+    { label: 'Instagram', icon: IconInstagram, url: redes.instagram || 'https://www.instagram.com/borasamuca' },
+    { label: 'YouTube', icon: IconYoutube, url: redes.youtube || 'https://www.youtube.com/@borasamuca' },
+    { label: 'TikTok', icon: IconTiktok, url: redes.tiktok || 'https://www.tiktok.com/@borasamuca' },
+    { label: 'Facebook', icon: IconFacebook, url: redes.facebook },
+  ].filter((s) => s.url)
+
   return (
-    <footer className="hidden bg-mata-900 text-areia-50/80 md:block">
-      <div className="container-page flex items-center justify-between gap-6 py-8 text-sm">
+    <footer className="hidden bg-mata-900 text-areia-50/75 md:block">
+      <div className="container-page grid grid-cols-[1.4fr_1fr_1fr] gap-10 py-12 text-sm">
         <div>
-          <Logo variant="light" className="h-10" />
-          <p className="brush mt-2 text-lg text-sol">Bora descobrir onde essa estrada vai dar.</p>
+          <Logo variant="light" className="h-12" />
+          {socials.length > 0 && (
+            <ul className="mt-4 flex gap-2.5">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}
+                    className="grid h-9 w-9 place-items-center rounded-full bg-areia-50 text-mata-900 transition hover:bg-sol">
+                    <s.icon size={17} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 gap-y-2">
-          <NavLink to="/sobre" className="hover:text-sol">Sobre</NavLink>
-          <NavLink to="/rotas" className="hover:text-sol">Rotas</NavLink>
-          <NavLink to="/favoritos" className="hover:text-sol">Favoritos</NavLink>
-          <NavLink to="/privacidade" className="hover:text-sol">Privacidade</NavLink>
-          <NavLink to="/termos" className="hover:text-sol">Termos de uso</NavLink>
-        </nav>
+        {FOOTER_COLS.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <ul className="space-y-3">
+              {col.links.map((l) => (
+                <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <p className="container-page py-4 text-center text-xs text-areia-50/50">Desenvolvido por BoraSamuca © {new Date().getFullYear()}</p>
       </div>
     </footer>
   )

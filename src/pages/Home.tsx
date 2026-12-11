@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArticlePostCard, DestinationCard, FeaturedCard, RouteCard } from '../components/Cards'
+import { ArticleOverlayCard, DestinationCard, FeaturedCard, RouteCard } from '../components/Cards'
 import { CategoryIcon } from '../components/CategoryIcon'
 import { IconArrowRight, IconCompass, IconPin } from '../components/Icons'
 import { Logo } from '../components/Logo'
@@ -121,14 +121,18 @@ export default function Home() {
         <section aria-labelledby="dicas">
           <SectionHeader id="dicas" title="Dicas de viagem" to="/dicas" />
           {artigos.error ? <ErrorState error={artigos.error} onRetry={artigos.reload} /> : !artigos.data ? (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">{[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="aspect-[4/5]" />)}</div>
+            <div className="grid gap-4 lg:grid-cols-3"><SkeletonCard className="aspect-[16/10]" /><SkeletonCard className="hidden aspect-[16/10] lg:block" /><SkeletonCard className="hidden aspect-[16/10] lg:block" /></div>
           ) : (() => {
             const { chosen, recent } = artigos.data
             const list = [...chosen, ...recent.filter((a) => !chosen.some((c) => c.id === a.id))].slice(0, 4)
             if (!list.length) return <EmptyState title="Nenhuma dica publicada ainda" />
             return (
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-                {list.map((a) => <ArticlePostCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}
+              <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+                {list.map((a, i) => (
+                  <div key={a.id} className={'w-[78vw] max-w-sm shrink-0 snap-start lg:w-auto lg:max-w-none' + (i === 3 ? ' lg:hidden' : '')}>
+                    <ArticleOverlayCard a={a} cat={catById.get(a.categoria_id ?? '')} />
+                  </div>
+                ))}
               </div>
             )
           })()}
