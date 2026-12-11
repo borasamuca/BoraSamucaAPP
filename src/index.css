@@ -25,7 +25,7 @@
   body {
     @apply bg-areia text-grafite font-sans antialiased;
   }
-  /* Fundo "mapa de papel": versão larga em telas deitadas, vertical no celular.
+  /* Fundo de papel com curvas de nível: versão deitada em telas largas, vertical no celular.
      Camada própria (e não background-attachment: fixed) porque o iPhone ignora o "fixed". */
   body::before {
     content: "";
@@ -33,15 +33,11 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: var(--color-areia) url("./assets/fundos/fundo-mapa-horizontal.webp") center / cover no-repeat;
+    background: var(--color-areia) url("./assets/fundos/fundo-topo-horizontal.webp") center / cover no-repeat;
   }
-  /* No computador, o fundo começa abaixo do cabeçalho verde, para os enfeites do topo aparecerem. */
-  @media (min-width: 768px) { body::before { top: 72px; } }
   @media (orientation: portrait) and (max-width: 1023px) {
-    body::before { background-image: url("./assets/fundos/fundo-mapa-vertical.webp"); }
+    body::before { background-image: url("./assets/fundos/fundo-topo-vertical.webp"); }
   }
-  /* No celular, a faixa verde de baixo fica em boa parte atrás do menu inferior. */
-  @media (orientation: portrait) and (max-width: 767px) { body::before { bottom: -2.5rem; } }
   h1, h2, h3, h4 { @apply font-bold tracking-tight; }
   :focus-visible { outline: 3px solid var(--color-sol); outline-offset: 2px; border-radius: 6px; }
   button, [role="button"] { cursor: pointer; }
