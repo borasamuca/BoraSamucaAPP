@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { IconChevronRight } from './Icons'
+import montanha from '../assets/montanha.png'
 
 export function SectionHeader({ title, to, linkLabel = 'Ver todos', id }: { title: string; to?: string; linkLabel?: string; id?: string }) {
   return (
@@ -24,10 +25,7 @@ export function PageHeader({ title, subtitle, children, narrow }: { title: strin
           <h1 className="text-2xl font-extrabold text-mata md:text-4xl">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-grafite/75 md:text-base">{subtitle}</p>}
         </div>
-        <svg viewBox="0 0 80 40" className="h-9 w-16 shrink-0 text-mata md:h-12 md:w-24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M2 36 26 8l12 15 9-10 31 23" />
-          <path d="M22 13l4 3 4-3" />
-        </svg>
+        <img src={montanha} alt="" aria-hidden className="h-9 w-auto shrink-0 md:h-12" />
       </div>
       {children}
     </div>

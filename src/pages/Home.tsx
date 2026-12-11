@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, SkeletonCard } from '../components/States'
 import { useCategorias, useConfig } from '../hooks/useConfig'
 import { useQuery } from '../hooks/useQuery'
 import { api } from '../services/api'
+import montanha from '../assets/montanha.png'
 
 export default function Home() {
   const { data: cfg } = useConfig()
@@ -51,9 +52,7 @@ export default function Home() {
               <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
               <p className="mt-1 text-[15px] text-grafite/80 md:text-xl">Encontre os melhores lugares para você ir!</p>
             </div>
-            <svg viewBox="0 0 80 40" className="h-10 w-20 shrink-0 text-mata md:h-16 md:w-32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M2 36 26 8l12 15 9-10 31 23" /><path d="M22 13l4 3 4-3" />
-            </svg>
+            <img src={montanha} alt="" aria-hidden className="h-11 w-auto shrink-0 md:h-16" />
           </div>
           <SearchBox className="mt-5 md:mt-8 md:max-w-2xl" />
         </div>
