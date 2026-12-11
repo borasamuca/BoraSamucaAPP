@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#1E3A2E"/>
-<path d="M60 380 L190 205 L250 285 L320 180 L452 380 Z" fill="#687F68"/>
-<path d="M320 180 L352 228 L333 222 L320 238 L305 220 L292 222 Z" fill="#E8DFC8"/>
-<path d="M190 205 L214 238 L198 233 L188 246 L176 232 Z" fill="#E8DFC8"/>
-<path d="M256 452 C 240 410, 300 400, 270 380" stroke="#E8DFC8" stroke-width="16" stroke-linecap="round" fill="none" stroke-dasharray="1 30"/>
-<path d="M256 70c-42 0-76 34-76 76 0 57 76 128 76 128s76-71 76-128c0-42-34-76-76-76z" fill="#F4B000"/>
-<circle cx="256" cy="146" r="28" fill="#1E3A2E"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1E3A2E"/><path transform="translate(256 256) scale(0.9) translate(-256 -294)" fill="#FFA200" fill-rule="evenodd" d="M256 448 L147 270 A130 130 0 1 1 365 270 Z M256 142 a58 58 0 1 0 0.01 0 Z"/></svg>
