@@ -24,9 +24,39 @@
   html { -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-areia text-grafite font-sans antialiased;
-    background-image: url("./assets/topo.svg");
-    background-size: 640px;
-    background-attachment: fixed;
+  }
+  /* Fundo fotográfico fixo: horizontal em telas largas, vertical em telas em pé (celular).
+     Camada própria (e não background-attachment: fixed) porque o iPhone ignora o "fixed". */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-areia);
+    background-image:
+      /* Véu de areia: mantém a foto viva no alto e clareia a parte escura de baixo,
+         para o texto verde/grafite continuar legível quando passa por cima. */
+      linear-gradient(to bottom,
+        rgb(246 242 232 / .10) 0%,
+        rgb(246 242 232 / .25) 45%,
+        rgb(246 242 232 / .55) 75%,
+        rgb(246 242 232 / .72) 100%),
+      url("./assets/fundos/fundo-horizontal.webp");
+    background-size: cover, cover;
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+  }
+  @media (orientation: portrait) and (max-width: 1023px) {
+    body::before {
+      background-image:
+        linear-gradient(to bottom,
+          rgb(246 242 232 / .10) 0%,
+          rgb(246 242 232 / .30) 45%,
+          rgb(246 242 232 / .62) 70%,
+          rgb(246 242 232 / .80) 100%),
+        url("./assets/fundos/fundo-vertical.webp");
+    }
   }
   h1, h2, h3, h4 { @apply font-bold tracking-tight; }
   :focus-visible { outline: 3px solid var(--color-sol); outline-offset: 2px; border-radius: 6px; }
