@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { IconBulb, IconCompass, IconEye, IconHome, IconLogout, IconMore, IconRoute, IconX, IconFilter, IconEdit } from '../components/Icons'
 import { Logo } from '../components/Logo'
 import { Toaster, toast } from '../components/Toast'
-import { isDemoMode } from '../lib/config'
+import { isDemoMode, isPreviewBuild } from '../lib/config'
 import { cn } from '../lib/utils'
 import { resetDemoData } from '../services/providers/localProvider'
 import { useAdminAuth } from './AdminAuth'
@@ -34,7 +34,11 @@ export function AdminLayout() {
         </NavLink>
       ))}
       <hr className="my-3 border-white/15" />
-      <a href="/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-areia-50/85 hover:bg-white/10"><IconEye size={19} />Ver site</a>
+      {isPreviewBuild ? (
+        <NavLink to="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-areia-50/85 hover:bg-white/10"><IconEye size={19} />Ver site</NavLink>
+      ) : (
+        <a href="/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-areia-50/85 hover:bg-white/10"><IconEye size={19} />Ver site</a>
+      )}
       <button onClick={async () => { await signOut(); navigate('/admin/login') }} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-areia-50/85 hover:bg-white/10"><IconLogout size={19} />Sair</button>
       {isDemoMode && (
         <button onClick={() => { if (confirm('Restaurar todos os dados de demonstração? Suas alterações locais serão perdidas.')) { resetDemoData(); afterChange(); toast('Dados de demonstração restaurados'); navigate('/admin') } }}

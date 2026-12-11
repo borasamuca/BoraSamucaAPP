@@ -5,6 +5,7 @@ import { PageHeader } from '../components/Section'
 import { Seo } from '../components/Seo'
 import { useConfig } from '../hooks/useConfig'
 import { useInstallPrompt } from '../hooks/useInstallPrompt'
+import { isPreviewBuild } from '../lib/config'
 
 export default function More() {
   const { data: cfg } = useConfig()
@@ -23,6 +24,16 @@ export default function More() {
       <Seo title="Mais" description="Sobre o BoraSamuca, contato, redes sociais, privacidade e termos de uso." />
       <PageHeader title="Mais" />
       <div className="container-page mt-5 max-w-3xl space-y-6">
+        {isPreviewBuild && (
+          <Link to="/admin" className="flex items-center gap-3 rounded-2xl border-2 border-sol bg-sol/20 p-4 shadow-card">
+            <IconEdit className="shrink-0 text-mata" />
+            <span className="flex-1">
+              <span className="block font-bold text-mata">Entrar no painel administrativo</span>
+              <span className="text-sm text-grafite/75">Atalho da pré-visualização. No site publicado, o painel fica no endereço /admin.</span>
+            </span>
+            <IconChevronRight className="shrink-0 text-mata" />
+          </Link>
+        )}
         <section className="relative overflow-hidden rounded-3xl bg-mata p-6 text-areia-50 shadow-card">
           <Logo variant="light" className="h-14" />
           <p className="brush mt-4 text-2xl leading-snug text-sol md:text-3xl">{cfg?.slogan ?? 'Bora descobrir onde essa estrada vai dar.'}</p>

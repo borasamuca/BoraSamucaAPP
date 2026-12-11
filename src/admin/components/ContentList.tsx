@@ -4,6 +4,7 @@ import { IconEdit, IconEye, IconPlus, IconSearch, IconStar, IconTrash } from '..
 import { ErrorState, Spinner } from '../../components/States'
 import { toast } from '../../components/Toast'
 import { cn, formatDate, normalize } from '../../lib/utils'
+import { isPreviewBuild } from '../../lib/config'
 import { api } from '../../services/api'
 import type { AdminEntityMap } from '../../services/types'
 import { afterChange } from '../lib'
@@ -89,7 +90,9 @@ export function ContentList({ table }: { table: Table }) {
                     aria-label={destaque ? 'Remover destaque' : 'Marcar como destaque'} title="Destaque" className="grid h-9 w-9 place-items-center rounded-full hover:bg-sol/20">
                     <IconStar size={17} className={destaque ? 'fill-sol text-sol-600' : 'text-grafite/50'} />
                   </button>
-                  {x.status === 'publicado' && <a href={cfg.publicPath + x.slug} target="_blank" rel="noopener noreferrer" aria-label="Ver no site" title="Ver no site" className="grid h-9 w-9 place-items-center rounded-full text-mata hover:bg-mata/10"><IconEye size={17} /></a>}
+                  {x.status === 'publicado' && (isPreviewBuild
+                    ? <Link to={cfg.publicPath + x.slug} aria-label="Ver no site" title="Ver no site" className="grid h-9 w-9 place-items-center rounded-full text-mata hover:bg-mata/10"><IconEye size={17} /></Link>
+                    : <a href={cfg.publicPath + x.slug} target="_blank" rel="noopener noreferrer" aria-label="Ver no site" title="Ver no site" className="grid h-9 w-9 place-items-center rounded-full text-mata hover:bg-mata/10"><IconEye size={17} /></a>)}
                   <Link to={`/admin/${table}/${x.id}`} aria-label="Editar" title="Editar" className="grid h-9 w-9 place-items-center rounded-full text-mata hover:bg-mata/10"><IconEdit size={17} /></Link>
                   <button onClick={() => remove(x)} aria-label="Excluir" title="Excluir" className="grid h-9 w-9 place-items-center rounded-full text-red-700 hover:bg-red-50"><IconTrash size={17} /></button>
                 </div>
