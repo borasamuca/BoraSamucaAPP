@@ -102,21 +102,33 @@ export function Layout() {
   )
 }
 
+const FOOTER_LINKS = [
+  { to: '/sobre', label: 'Sobre' },
+  { to: '/rotas', label: 'Rotas' },
+  { to: '/favoritos', label: 'Favoritos' },
+  { to: '/privacidade', label: 'Privacidade' },
+  { to: '/termos', label: 'Termos de uso' },
+]
+
 function Footer() {
   return (
     <footer className="hidden bg-mata-900 text-areia-50/80 md:block">
-      <div className="container-page flex items-center justify-between gap-6 py-8 text-sm">
-        <div>
-          <Logo variant="light" className="h-10" />
-          <p className="brush mt-2 text-lg text-sol">Bora descobrir onde essa estrada vai dar.</p>
+      <div className="container-page flex items-start justify-between gap-10 py-10 text-sm">
+        <div className="max-w-xs">
+          <Logo variant="light" className="h-12" />
+          <p className="mt-4 font-semibold text-areia-50">Bora descobrir o próximo destino.</p>
         </div>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 gap-y-2">
-          <NavLink to="/sobre" className="hover:text-sol">Sobre</NavLink>
-          <NavLink to="/rotas" className="hover:text-sol">Rotas</NavLink>
-          <NavLink to="/favoritos" className="hover:text-sol">Favoritos</NavLink>
-          <NavLink to="/privacidade" className="hover:text-sol">Privacidade</NavLink>
-          <NavLink to="/termos" className="hover:text-sol">Termos de uso</NavLink>
+        <nav aria-label="Rodapé">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-sol">Navegue</p>
+          <ul className="space-y-2">
+            {FOOTER_LINKS.map((l) => (
+              <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
+            ))}
+          </ul>
         </nav>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="container-page py-4 text-xs text-areia-50/50">© {new Date().getFullYear()} BoraSamuca</p>
       </div>
     </footer>
   )
