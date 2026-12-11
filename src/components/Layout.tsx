@@ -138,9 +138,8 @@ function Footer() {
       <div className="container-page grid grid-cols-[1.4fr_1fr_1fr] gap-10 py-12 text-sm">
         <div>
           <Logo variant="light" className="h-12" />
-          <p className="mt-4">Bora descobrir o próximo destino.</p>
           {socials.length > 0 && (
-            <ul className="mt-5 flex gap-2.5">
+            <ul className="mt-4 flex gap-2.5">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}
