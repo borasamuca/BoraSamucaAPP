@@ -26,7 +26,15 @@ Abra `http://localhost:5173`. Sem configuração, o app roda em **modo demonstra
      insert into public.administradores (id, nome, email)
      select id, 'Seu nome', email from auth.users where email = 'seu@email.com';
      ```
-5. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (Project Settings → API).
+5. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (Project Settings → API Keys). A URL é `https://<código>.supabase.co`, e o código aparece no endereço do painel (`supabase.com/dashboard/project/<código>`). Na chave, use a **publishable** (`sb_publishable_…`) ou a antiga **anon public** (`eyJ…`).
+
+### Na Vercel (site publicado e prévias dos PRs)
+
+Os valores não ficam no GitHub: eles são cadastrados na Vercel.
+
+1. Em **Project → Settings → Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`, marcando **Production** e **Preview**.
+2. Faça um novo deploy (**Deployments → ⋯ → Redeploy**). As variáveis só entram no app a partir do próximo build.
+3. Para conferir: se a faixa "Demonstração" sumiu do topo e o login do `/admin` pede o seu e-mail, o app está lendo do Supabase.
 
 A *anon key* é pública por definição. Quem protege os dados são as políticas RLS: visitantes só leem o que está **publicado** e não conseguem escrever nada; somente administradores ativos criam, editam, excluem e enviam imagens. **Nunca** coloque a `service_role` key no frontend.
 

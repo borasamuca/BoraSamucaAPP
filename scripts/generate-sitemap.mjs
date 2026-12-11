@@ -9,7 +9,7 @@ const env = Object.fromEntries(
     .flatMap((f) => readFileSync(f, 'utf8').split('\n'))
     .map((l) => l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^["']|["']$/g, '')]),
 )
-const get = (k) => process.env[k] || env[k] || ''
+const get = (k) => (process.env[k] || env[k] || '').trim()
 const SITE = (get('VITE_SITE_URL') || 'https://borasamuca.com.br').replace(/\/$/, '')
 const SB_URL = get('VITE_SUPABASE_URL')
 const SB_KEY = get('VITE_SUPABASE_ANON_KEY')
@@ -22,9 +22,15 @@ async function fromSupabase(table, cols) {
 
 let destinos, rotas, artigos
 if (SB_URL && SB_KEY) {
-  ;[destinos, rotas, artigos] = await Promise.all([
-    fromSupabase('destinos', 'slug,data_atualizacao'), fromSupabase('rotas', 'slug,data_atualizacao'), fromSupabase('artigos', 'slug,data_atualizacao'),
-  ])
+  try {
+    ;[destinos, rotas, artigos] = await Promise.all([
+      fromSupabase('destinos', 'slug,data_atualizacao'), fromSupabase('rotas', 'slug,data_atualizacao'), fromSupabase('artigos', 'slug,data_atualizacao'),
+    ])
+  } catch (e) {
+    // Banco fora do ar não pode derrubar a publicação: gera o sitemap só com as páginas fixas.
+    console.warn(`[sitemap] Não consegui ler o Supabase (${e.message}). Gerando só as páginas fixas.`)
+    ;[destinos, rotas, artigos] = [[], [], []]
+  }
 } else {
   const s = await loadSeed()
   ;[destinos, rotas, artigos] = [s.seedDestinos, s.seedRotas, s.seedArtigos].map((l) => l.filter((x) => x.status === 'publicado'))
