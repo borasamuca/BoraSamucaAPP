@@ -22,7 +22,7 @@ export default function More() {
   return (
     <>
       <Seo title="Mais" description="Sobre o BoraSamuca, contato, redes sociais, privacidade e termos de uso." />
-      <PageHeader title="Mais" />
+      <PageHeader title="Mais" narrow />
       <div className="container-page mt-5 max-w-3xl space-y-6">
         {isPreviewBuild && (
           <Link to="/admin" className="flex items-center gap-3 rounded-2xl border-2 border-sol bg-sol/20 p-4 shadow-card">

@@ -24,9 +24,19 @@
   html { -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-areia text-grafite font-sans antialiased;
-    background-image: url("./assets/topo.svg");
-    background-size: 640px;
-    background-attachment: fixed;
+  }
+  /* Fundo de papel com curvas de nível: versão deitada em telas largas, vertical no celular.
+     Camada própria (e não background-attachment: fixed) porque o iPhone ignora o "fixed". */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-areia) url("./assets/fundos/fundo-topo-horizontal.webp") center / cover no-repeat;
+  }
+  @media (orientation: portrait) and (max-width: 1023px) {
+    body::before { background-image: url("./assets/fundos/fundo-topo-vertical.webp"); }
   }
   h1, h2, h3, h4 { @apply font-bold tracking-tight; }
   :focus-visible { outline: 3px solid var(--color-sol); outline-offset: 2px; border-radius: 6px; }

@@ -13,7 +13,7 @@ export default function Favorites() {
   return (
     <>
       <Seo title="Meus favoritos" noindex />
-      <PageHeader title="Favoritos" subtitle="Destinos e rotas que você salvou." />
+      <PageHeader title="Favoritos" subtitle="Destinos e rotas que você salvou." narrow />
       <div className="container-page mt-5 max-w-3xl">
         <p className="flex gap-2 rounded-2xl bg-oliva-100 p-4 text-sm text-grafite/85">
           <IconInfo size={18} className="mt-0.5 shrink-0 text-mata" />

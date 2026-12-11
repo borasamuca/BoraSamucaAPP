@@ -38,7 +38,7 @@ export default function ArticleDetail() {
           publisher: { '@type': 'Organization', name: 'BoraSamuca' }, articleSection: cat?.nome,
           image: a.imagem_de_capa?.url && !a.imagem_de_capa.url.startsWith('data:') ? a.imagem_de_capa.url : undefined,
         }} />
-      <DetailHero image={a.imagem_de_capa} seed={a.id} icon={cat?.icone} label={a.titulo} shareText={a.resumo} fallback="/dicas" />
+      <DetailHero image={a.imagem_de_capa} seed={a.id} icon={cat?.icone} label={a.titulo} shareText={a.resumo} fallback="/dicas" whole />
 
       <div className="container-page relative -mt-6 md:mt-0">
         <div className="mx-auto max-w-[720px]">

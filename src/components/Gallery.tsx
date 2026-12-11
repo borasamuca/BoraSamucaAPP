@@ -20,7 +20,7 @@ export function Gallery({ images, title }: { images: Imagem[]; title: string }) 
   if (!images.length) return null
   return (
     <>
-      <ul className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-4 md:px-0">
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-4 md:px-0">
         {images.map((img, i) => (
           <li key={img.url + i} className="w-[42vw] max-w-52 shrink-0 snap-start md:w-auto md:max-w-none">
             <button onClick={() => setOpen(i)} className="block aspect-[4/3] w-full overflow-hidden rounded-xl" aria-label={`Ampliar foto ${i + 1}: ${img.alt || title}`}>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArticleOverlayCard, DestinationCard, FeaturedCard, RouteCard } from '../components/Cards'
+import { ArticlePostCard, DestinationCard, FeaturedCard, RouteCard } from '../components/Cards'
 import { CategoryIcon } from '../components/CategoryIcon'
 import { IconArrowRight, IconCompass, IconPin } from '../components/Icons'
 import { Logo } from '../components/Logo'
@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, SkeletonCard } from '../components/States'
 import { useCategorias, useConfig } from '../hooks/useConfig'
 import { useQuery } from '../hooks/useQuery'
 import { api } from '../services/api'
+import montanha from '../assets/montanha.png'
 
 export default function Home() {
   const { data: cfg } = useConfig()
@@ -48,15 +49,12 @@ export default function Home() {
           </div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá, aventureiro!</h1>
-              <p className="mt-1 text-[15px] text-grafite/80 md:text-xl">O que você quer descobrir hoje?</p>
+              <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
+              <p className="mt-1 text-[15px] text-grafite/80 md:text-xl">Encontre os melhores lugares para você ir!</p>
             </div>
-            <svg viewBox="0 0 80 40" className="h-10 w-20 shrink-0 text-mata md:h-16 md:w-32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M2 36 26 8l12 15 9-10 31 23" /><path d="M22 13l4 3 4-3" />
-            </svg>
+            <img src={montanha} alt="" aria-hidden className="h-11 w-auto shrink-0 md:h-16" />
           </div>
           <SearchBox className="mt-5 md:mt-8 md:max-w-2xl" />
-          <p className="brush mt-4 hidden text-2xl text-oliva md:block">Explore. Descubra. Planeje.</p>
         </div>
       </section>
 
@@ -72,9 +70,9 @@ export default function Home() {
             <div className="grid gap-4 lg:grid-cols-3">
               <div className="lg:col-span-2"><FeaturedCard d={hero} cat={catById.get(hero.categoria_id ?? '')} eager /></div>
               {restFeatured.length > 0 && (
-                <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-rows-3 lg:overflow-visible lg:px-0">
-                  {restFeatured.slice(0, 3).map((d) => (
-                    <div key={d.id} className="w-[78vw] max-w-sm shrink-0 snap-start lg:w-auto lg:max-w-none">
+                <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-rows-2 lg:gap-4 lg:overflow-visible lg:px-0">
+                  {restFeatured.slice(0, 2).map((d) => (
+                    <div key={d.id} className="w-[78vw] max-w-sm shrink-0 snap-start lg:h-full lg:min-h-0 lg:w-auto lg:max-w-none">
                       <FeaturedCard d={d} cat={catById.get(d.categoria_id ?? '')} compact />
                     </div>
                   ))}
@@ -113,7 +111,7 @@ export default function Home() {
           ) : rotas.data.length === 0 ? (
             <EmptyState title="Nenhuma rota publicada ainda" />
           ) : (
-            <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+            <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
               {rotas.data.slice(0, 6).map((r) => <RouteCard key={r.id} r={r} wide />)}
             </div>
           )}
@@ -123,14 +121,14 @@ export default function Home() {
         <section aria-labelledby="dicas">
           <SectionHeader id="dicas" title="Dicas de viagem" to="/dicas" />
           {artigos.error ? <ErrorState error={artigos.error} onRetry={artigos.reload} /> : !artigos.data ? (
-            <div className="grid gap-4 md:grid-cols-2"><SkeletonCard className="aspect-[16/8]" /><SkeletonCard className="hidden aspect-[16/8] md:block" /></div>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">{[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="aspect-[4/5]" />)}</div>
           ) : (() => {
             const { chosen, recent } = artigos.data
             const list = [...chosen, ...recent.filter((a) => !chosen.some((c) => c.id === a.id))].slice(0, 4)
             if (!list.length) return <EmptyState title="Nenhuma dica publicada ainda" />
             return (
-              <div className="grid gap-4 md:grid-cols-2">
-                {list.map((a) => <ArticleOverlayCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+                {list.map((a) => <ArticlePostCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}
               </div>
             )
           })()}

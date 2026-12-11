@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArticleRow } from '../components/Cards'
+import { ArticlePostCard } from '../components/Cards'
 import { CategoryIcon } from '../components/CategoryIcon'
 import { IconArrowRight, IconCompass } from '../components/Icons'
 import { PageHeader } from '../components/Section'
@@ -52,14 +52,14 @@ export default function Tips() {
           ))}
         </div>
 
-        <div className="mt-5 max-w-3xl" aria-live="polite">
+        <div className="mt-5" aria-live="polite">
           {error ? <ErrorState error={error} onRetry={() => load(1)} /> : loading ? (
-            <div className="space-y-3">{[0, 1, 2].map((i) => <SkeletonCard key={i} className="h-28" />)}</div>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="aspect-[4/5]" />)}</div>
           ) : items.length === 0 ? (
             <EmptyState title="Nenhuma dica nesta categoria ainda" text="Novos conteúdos são publicados pela equipe do BoraSamuca." />
           ) : (
             <>
-              <div className="space-y-3">{items.map((a) => <ArticleRow key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}</div>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">{items.map((a) => <ArticlePostCard key={a.id} a={a} cat={catById.get(a.categoria_id ?? '')} />)}</div>
               {items.length < total && <div className="mt-5 flex justify-center">{more ? <Spinner /> : <button onClick={() => load(page + 1)} className="btn-ghost">Carregar mais dicas</button>}</div>}
             </>
           )}
