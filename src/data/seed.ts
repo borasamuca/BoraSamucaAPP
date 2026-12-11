@@ -251,8 +251,8 @@ export const seedConfiguracoes: Configuracoes = {
   sobre: 'O BoraSamuca é um guia digital gratuito para quem gosta de viajar, explorar destinos, conhecer estradas e descobrir novos lugares. Aqui você encontra destinos, rotas e dicas organizados para ajudar a planejar a próxima saída, sem precisar criar conta.',
   objetivo: 'Reunir, em um só lugar, informações úteis e verificadas sobre destinos e caminhos do Brasil, começando pelo Maranhão, para que mais gente se sinta segura e animada para pegar a estrada.',
   logo: null,
-  redes_sociais: {},
-  informacoes_de_contato: {},
+  redes_sociais: { instagram: 'https://instagram.com/', youtube: 'https://youtube.com/', tiktok: 'https://tiktok.com/' },
+  informacoes_de_contato: { whatsapp: '+55 98 90000-0000' },
   politica_privacidade: `<p>O BoraSamuca não exige cadastro e não coleta dados pessoais dos visitantes.</p>
 <h2>Dados guardados no seu aparelho</h2><p>Seus <strong>favoritos</strong> e <strong>pesquisas recentes</strong> ficam salvos apenas no armazenamento local do seu navegador. Eles não são enviados para nossos servidores e podem ser apagados a qualquer momento pela página de favoritos, pela busca ou limpando os dados do navegador.</p>
 <h2>Localização</h2><p>A sua localização só é usada quando você permite, para centralizar o mapa e mostrar destinos próximos. Ela não é armazenada nem enviada para nós.</p>

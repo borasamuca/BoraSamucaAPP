@@ -2,7 +2,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { isDemoMode } from '../lib/config'
 import { cn } from '../lib/utils'
-import { IconBulb, IconCompass, IconHeart, IconHome, IconMap, IconMore } from './Icons'
+import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconPhone, IconTiktok, IconYoutube } from './Icons'
+import { useConfig } from '../hooks/useConfig'
 import { Logo } from './Logo'
 import { SearchBox } from './SearchBox'
 import { Toaster } from './Toast'
@@ -102,33 +103,72 @@ export function Layout() {
   )
 }
 
-const FOOTER_LINKS = [
-  { to: '/sobre', label: 'Sobre' },
-  { to: '/rotas', label: 'Rotas' },
-  { to: '/favoritos', label: 'Favoritos' },
-  { to: '/privacidade', label: 'Privacidade' },
-  { to: '/termos', label: 'Termos de uso' },
+const FOOTER_COLS = [
+  {
+    title: 'BoraSamuca',
+    links: [
+      { to: '/sobre', label: 'Sobre' },
+      { to: '/explorar', label: 'Explorar destinos' },
+      { to: '/rotas', label: 'Rotas' },
+      { to: '/dicas', label: 'Dicas' },
+      { to: '/favoritos', label: 'Favoritos' },
+    ],
+  },
+  {
+    title: 'Ajuda',
+    links: [
+      { to: '/mais', label: 'Fale conosco' },
+      { to: '/privacidade', label: 'Política de privacidade' },
+      { to: '/termos', label: 'Termos de uso' },
+    ],
+  },
 ]
 
 function Footer() {
+  const { data: cfg } = useConfig()
+  const redes = cfg?.redes_sociais ?? {}
+  const whatsapp = cfg?.informacoes_de_contato?.whatsapp
+  const socials = [
+    { label: 'Instagram', icon: IconInstagram, url: redes.instagram },
+    { label: 'YouTube', icon: IconYoutube, url: redes.youtube },
+    { label: 'TikTok', icon: IconTiktok, url: redes.tiktok },
+    { label: 'Facebook', icon: IconFacebook, url: redes.facebook },
+    { label: 'WhatsApp', icon: IconPhone, url: whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '')}` : undefined },
+  ].filter((s) => s.url)
+
   return (
-    <footer className="hidden bg-mata-900 text-areia-50/80 md:block">
-      <div className="container-page flex items-start justify-between gap-10 py-10 text-sm">
-        <div className="max-w-xs">
+    <footer className="hidden bg-mata-900 text-areia-50/75 md:block">
+      <div className="container-page grid grid-cols-[1.4fr_1fr_1fr] gap-10 py-12 text-sm">
+        <div>
           <Logo variant="light" className="h-12" />
-          <p className="mt-4 font-semibold text-areia-50">Bora descobrir o próximo destino.</p>
+          <p className="mt-4">© {new Date().getFullYear()} BoraSamuca</p>
+          <p>Bora descobrir o próximo destino.</p>
+          {socials.length > 0 && (
+            <ul className="mt-5 flex gap-2.5">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}
+                    className="grid h-9 w-9 place-items-center rounded-full bg-areia-50 text-mata-900 transition hover:bg-sol">
+                    <s.icon size={17} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <nav aria-label="Rodapé">
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-sol">Navegue</p>
-          <ul className="space-y-2">
-            {FOOTER_LINKS.map((l) => (
-              <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="container-page py-4 text-xs text-areia-50/50">© {new Date().getFullYear()} BoraSamuca</p>
+        {FOOTER_COLS.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <p className="mb-4 font-bold text-areia-50">{col.title}</p>
+            <ul className="space-y-3">
+              {col.links.map((l) => (
+                <li key={l.to}><NavLink to={l.to} className="hover:text-sol">{l.label}</NavLink></li>
+              ))}
+              {col.title === 'Ajuda' && whatsapp && (
+                <li><a href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-sol">WhatsApp: {whatsapp}</a></li>
+              )}
+            </ul>
+          </nav>
+        ))}
       </div>
     </footer>
   )
