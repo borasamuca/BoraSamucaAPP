@@ -12,6 +12,8 @@ import { useQuery } from '../hooks/useQuery'
 import { api } from '../services/api'
 import montanha from '../assets/montanha.png'
 
+const SEARCH_HINTS = ['cachoeiras...', 'estradas cênicas...', 'praias...', 'trilhas...', 'cidades históricas...', 'mirantes...']
+
 export default function Home() {
   const { data: cfg } = useConfig()
   const cats = useCategorias('destino')
@@ -49,12 +51,16 @@ export default function Home() {
           </div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="anim-rise text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
+              <h1 className="anim-rise text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! <span className="relative inline-block whitespace-nowrap">Bora viajar?
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden className="brush-line absolute -bottom-1.5 left-0 h-2.5 w-full md:-bottom-2.5 md:h-3.5">
+                  <path d="M3 8c40-5 90-7 194-3" fill="none" stroke="#F4B000" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+              </span></h1>
               <p className="anim-rise mt-1 text-[15px] text-grafite/80 md:text-xl" style={{ '--d': '90ms' } as React.CSSProperties}>Encontre os melhores lugares para você ir!</p>
             </div>
             <img src={montanha} alt="" aria-hidden className="anim-mountain h-11 w-auto shrink-0 md:h-16" />
           </div>
-          <div className="anim-rise" style={{ '--d': '180ms' } as React.CSSProperties}><SearchBox className="mt-5 md:mt-8 md:max-w-2xl" /></div>
+          <div className="anim-rise" style={{ '--d': '180ms' } as React.CSSProperties}><SearchBox className="mt-5 md:mt-8 md:max-w-2xl" hints={SEARCH_HINTS} /></div>
         </div>
       </section>
 
@@ -92,7 +98,7 @@ export default function Home() {
                   {c ? (
                     <Link to={`/explorar?categoria=${c.slug}`} data-reveal className="group flex w-[76px] flex-col items-center gap-1.5 text-center md:w-full">
                       <span className="grid h-[68px] w-[68px] place-items-center rounded-2xl border border-areia-300 bg-areia-50 text-mata shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:rotate-[-4deg] group-hover:border-mata group-active:scale-90 group-hover:bg-mata group-hover:text-sol">
-                        <CategoryIcon name={c.icone} size={30} />
+                        <span className="wiggle grid place-items-center"><CategoryIcon name={c.icone} size={30} /></span>
                       </span>
                       <span className="text-[11.5px] font-semibold leading-tight text-grafite/85">{c.nome}</span>
                     </Link>

@@ -11,7 +11,7 @@ export function Spinner({ label = 'Carregando…' }: { label?: string }) {
 }
 
 export function SkeletonCard({ className = 'h-64' }: { className?: string }) {
-  return <div className={'animate-pulse rounded-2xl bg-areia-200/70 ' + className} aria-hidden />
+  return <div className={'skeleton rounded-2xl ' + className} aria-hidden />
 }
 
 export function SkeletonGrid({ n = 6, className = 'h-72' }: { n?: number; className?: string }) {

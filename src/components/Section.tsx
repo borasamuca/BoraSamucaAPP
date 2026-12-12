@@ -5,7 +5,7 @@ import montanha from '../assets/montanha.png'
 export function SectionHeader({ title, to, linkLabel = 'Ver todos', id }: { title: string; to?: string; linkLabel?: string; id?: string }) {
   return (
     <div className="mb-3 flex items-end justify-between gap-3 md:mb-4">
-      <h2 id={id} className="section-title">{title}</h2>
+      <h2 id={id} data-reveal className="section-title title-mark">{title}</h2>
       {to && (
         <Link to={to} className="inline-flex min-h-11 items-center gap-0.5 text-sm font-semibold text-mata hover:text-oliva">
           {linkLabel} <IconChevronRight size={16} />

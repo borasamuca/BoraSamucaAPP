@@ -28,7 +28,10 @@ export function FavoriteButton({ fav, variant = 'overlay', className }: { fav: O
     <button onClick={onClick} aria-pressed={active} aria-label={label}
       className={cn('grid h-10 w-10 place-items-center rounded-full transition active:scale-90',
         variant === 'overlay' ? 'bg-grafite/35 text-white backdrop-blur-md hover:bg-grafite/50' : 'text-mata hover:bg-mata/10', className)}>
-      <span key={pop} className={'grid place-items-center ' + (pop ? 'anim-pop' : '')}><IconHeart size={20} className={active ? 'fill-sol text-sol' : ''} /></span>
+      <span key={pop} className={'relative grid place-items-center ' + (pop ? 'anim-pop' : '')}>
+        <IconHeart size={20} className={active ? 'fill-sol text-sol' : ''} />
+        {pop > 0 && [0, 60, 120, 180, 240, 300].map((a) => <i key={a} className="burst" style={{ '--a': `${a}deg` } as React.CSSProperties} aria-hidden />)}
+      </span>
     </button>
   )
 }

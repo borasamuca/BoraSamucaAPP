@@ -5,6 +5,7 @@ import { FavoriteButton } from './Actions'
 import { IconArrowRight, IconChevronRight, IconClock, IconPin, IconRuler } from './Icons'
 import { Img } from './Img'
 import { DemoBadge } from './States'
+import { useTilt } from '../hooks/useMotion'
 
 const destFav = (d: Destino, cat?: Categoria) => ({
   tipo: 'destino' as const, id: d.id, slug: d.slug, nome: d.nome, subtitulo: `${d.cidade}, ${d.estado}`,
@@ -16,11 +17,13 @@ const rotaFav = (r: Rota) => ({
 
 /** Card de destaque com foto em tela cheia (Início). */
 export function FeaturedCard({ d, cat, eager, compact }: { d: Destino; cat?: Categoria; eager?: boolean; compact?: boolean }) {
+  const tilt = useTilt<HTMLAnchorElement>(compact ? 7 : 4)
   return (
-    <Link to={`/destinos/${d.slug}`} data-reveal={eager ? undefined : ''} className={'lift group relative block overflow-hidden rounded-2xl shadow-card ' + (compact ? 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full' : 'aspect-[4/3] sm:aspect-[16/10]')}>
+    <Link ref={tilt} to={`/destinos/${d.slug}`} data-reveal={eager ? undefined : ''} className={'lift group relative block overflow-hidden rounded-2xl shadow-card ' + (compact ? 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full' : 'aspect-[4/3] sm:aspect-[16/10]')}>
       <Img image={d.imagem_principal} seed={d.id} icon={cat?.icone} label={d.nome} eager={eager}
         className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-t from-grafite/85 via-grafite/15 to-transparent" />
+      <span className="glare pointer-events-none absolute inset-0" aria-hidden />
       <div className="absolute left-3 top-3 flex gap-1.5 lg:right-16 lg:flex-wrap">
         {cat && <span className="rounded-full bg-areia-50/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-mata">{cat.nome}</span>}
         {d.demo && <DemoBadge />}
@@ -126,10 +129,12 @@ export function ArticleRow({ a, cat }: { a: Artigo; cat?: Categoria }) {
 
 /** Card de dica com título sobre a imagem, no mesmo tamanho dos destaques menores do Início. */
 export function ArticleOverlayCard({ a, cat }: { a: Artigo; cat?: Categoria }) {
+  const tilt = useTilt<HTMLAnchorElement>(7)
   return (
-    <Link to={`/dicas/${a.slug}`} data-reveal className="lift group relative block aspect-[4/3] overflow-hidden rounded-2xl shadow-card sm:aspect-[16/10]">
+    <Link ref={tilt} to={`/dicas/${a.slug}`} data-reveal className="lift group relative block aspect-[4/3] overflow-hidden rounded-2xl shadow-card sm:aspect-[16/10]">
       <Img image={a.imagem_de_capa} seed={a.id} icon={cat?.icone} label={a.titulo} className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-t from-grafite/85 via-grafite/15 to-transparent" />
+      <span className="glare pointer-events-none absolute inset-0" aria-hidden />
       {a.demo && <DemoBadge className="absolute left-3 top-3" />}
       <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4">
         <div className="min-w-0 flex-1 text-white">

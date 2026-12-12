@@ -118,3 +118,52 @@
 
 /* Card que "levanta" ao passar o mouse e afunda de leve ao tocar */
 @utility lift { @apply transition-[translate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_2px_4px_rgb(31_31_31/.06),0_16px_32px_-10px_rgb(30_58_46/.35)] active:scale-[.98]; }
+
+/* ---------- Segunda rodada ---------- */
+@keyframes bs-kenburns { from { scale: 1.12; } to { scale: 1; } }
+@keyframes bs-draw { to { stroke-dashoffset: 0; } }
+@keyframes bs-road { to { background-position: -20px 0; } }
+@keyframes bs-shimmer { to { background-position: -200% 0; } }
+@keyframes bs-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-20px) scale(.3); } }
+@keyframes bs-car-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1px; } }
+@keyframes bs-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -10deg; } 75% { rotate: 8deg; } }
+
+/* Estrada de leitura com carrinho */
+.reading-road { opacity: 0; transition: opacity .3s; }
+.reading-road[data-on="1"] { opacity: 1; }
+.reading-road .road-fill { width: calc(var(--p, 0) * (100% - 30px) + 15px); background-color: var(--color-mata); background-image: linear-gradient(90deg, var(--color-sol) 55%, transparent 55%); background-size: 12px 2px; background-repeat: repeat-x; background-position: 0 center; border-radius: 0 9px 9px 0; }
+.reading-road .road-car { left: calc(var(--p, 0) * (100% - 38px)); top: -1px; width: 38px; height: 20px; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); animation: bs-car-bob .5s ease-in-out infinite; }
+.reading-road[data-still="1"] .road-car { animation: none; }
+
+/* Foto de capa: aproximação lenta ao abrir + profundidade ao rolar */
+.anim-kenburns { animation: bs-kenburns 1.8s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+/* Pincelada amarela que se desenha embaixo do "Bora viajar?" */
+.brush-line path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: bs-draw .9s cubic-bezier(.6, 0, .2, 1) .45s forwards; }
+
+/* Título de seção com risquinho amarelo que cresce quando aparece */
+.title-mark { position: relative; padding-bottom: .35rem; }
+.title-mark::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 9px; background: var(--color-sol); transition: width .7s cubic-bezier(.2, .7, .2, 1) .15s; }
+.title-mark[data-revealed]::after, html:not(.js-reveal) .title-mark::after { width: 2.25rem; }
+
+/* Estrada tracejada que "anda" ao passar o mouse no card de rota */
+.group:hover .trail { animation: bs-road .6s linear infinite; opacity: 1; }
+
+/* Carregamento com brilho que passa (no lugar do piscar) */
+.skeleton { background: linear-gradient(100deg, rgb(220 209 180 / .7) 40%, rgb(246 242 232 / .9) 50%, rgb(220 209 180 / .7) 60%); background-size: 200% 100%; animation: bs-shimmer 1.4s linear infinite; }
+
+/* Reflexo de luz nos cards inclináveis */
+.glare { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / .28), transparent 55%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+.group:hover > .glare { opacity: 1; }
+
+/* Coração: faíscas ao salvar */
+.burst { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 9px; background: var(--color-sol); animation: bs-burst .55s ease-out forwards; pointer-events: none; }
+
+/* Ícone das categorias balança ao passar o mouse */
+.group:hover .wiggle { animation: bs-wiggle .5s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brush-line path { stroke-dashoffset: 0; animation: none; }
+  .group:hover .trail, .skeleton, .group:hover .wiggle { animation: none; }
+  .burst { display: none; }
+}

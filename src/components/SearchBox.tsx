@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useRecentSearches } from '../hooks/useRecentSearches'
+import { useTypewriter } from '../hooks/useMotion'
 import { KIND_LABEL, searchAll, type SearchItem } from '../lib/search'
 import { cn } from '../lib/utils'
 import { CategoryIcon } from './CategoryIcon'
@@ -10,10 +11,14 @@ import { IconArrowRight, IconHistory, IconSearch, IconX } from './Icons'
  * Campo de busca global com sugestões durante a digitação, histórico local
  * e navegação por teclado (setas, Enter, Esc) seguindo o padrão combobox.
  */
-export function SearchBox({ initial = '', size = 'lg', autoFocus, className, placeholder = 'Buscar destinos, cidades, cachoeiras, estradas...' }: {
+export function SearchBox({ initial = '', size = 'lg', autoFocus, className, placeholder = 'Buscar destinos, cidades, cachoeiras, estradas...', hints }: {
   initial?: string; size?: 'lg' | 'sm'; autoFocus?: boolean; className?: string; placeholder?: string
+  /** Exemplos que se "digitam" sozinhos no campo vazio (usado no Início). */
+  hints?: string[]
 }) {
   const [q, setQ] = useState(initial)
+  const [focused, setFocused] = useState(false)
+  const typed = useTypewriter(hints ?? [], !!hints && !focused && !q)
   const [open, setOpen] = useState(false)
   const [results, setResults] = useState<SearchItem[]>([])
   const [active, setActive] = useState(-1)
@@ -81,10 +86,11 @@ export function SearchBox({ initial = '', size = 'lg', autoFocus, className, pla
         <input
           value={q}
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(-1) }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setOpen(true); setFocused(true) }}
+          onBlur={() => setFocused(false)}
           onKeyDown={onKey}
           autoFocus={autoFocus}
-          placeholder={placeholder}
+          placeholder={hints && !focused ? `Buscar ${typed}▏` : placeholder}
           aria-label="Buscar no BoraSamuca"
           role="combobox"
           aria-expanded={expanded}
