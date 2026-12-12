@@ -1,9 +1,10 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
-import { usePageTransition, useScrollReveal } from '../hooks/useMotion'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useOnScroll, usePageTransition, useScrollReveal } from '../hooks/useMotion'
+import { useFavorites } from '../hooks/useFavorites'
 import { isDemoMode } from '../lib/config'
 import { cn } from '../lib/utils'
-import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconTiktok, IconYoutube } from './Icons'
+import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconSearch, IconTiktok, IconYoutube } from './Icons'
 import { useConfig } from '../hooks/useConfig'
 import { Logo } from './Logo'
 import { SearchBox } from './SearchBox'
@@ -26,25 +27,72 @@ function useIsActive() {
 function DesktopHeader() {
   const isActive = useIsActive()
   const { pathname } = useLocation()
+  const { favs } = useFavorites()
+  const [scrolled, setScrolled] = useState(false)
+  useOnScroll(() => setScrolled(window.scrollY > 8))
+
+  // Pílula amarela que desliza até o item escolhido do menu
+  const navRef = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
+  useLayoutEffect(() => {
+    const update = () => {
+      const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
+      setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
+    }
+    update()
+    document.fonts?.ready.then(update).catch(() => {})
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [pathname])
+
   return (
-    <header className="sticky top-0 z-[1000] hidden bg-mata text-areia-50 shadow-md md:block">
-      <div className="container-page flex h-[72px] items-center gap-6">
-        <NavLink to="/" aria-label="BoraSamuca, página inicial" className="shrink-0"><Logo variant="light" className="h-12" /></NavLink>
-        <nav aria-label="Principal" className="flex items-center gap-1">
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}
-              className={cn('relative rounded-full px-3.5 py-2 text-sm font-semibold transition hover:bg-white/10', isActive(n) ? 'text-sol' : 'text-areia-50/90')}
-              aria-current={isActive(n) ? 'page' : undefined}>
-              {n.label}
-              <span className={cn('absolute inset-x-3.5 -bottom-0.5 h-[3px] origin-center rounded-full bg-sol transition-transform duration-300', isActive(n) ? 'scale-x-100' : 'scale-x-0')} aria-hidden />
-            </NavLink>
-          ))}
+    <header className={cn('sticky top-0 z-[1000] hidden text-areia-50 transition-[background-color,box-shadow] duration-300 md:block',
+      scrolled ? 'bg-mata/95 shadow-[0_8px_24px_-8px_rgb(20_40_32/.55)] backdrop-blur-md' : 'bg-mata')}>
+      <div className="container-page flex h-[72px] items-center gap-4 lg:gap-6">
+        <NavLink to="/" aria-label="BoraSamuca, página inicial" className="group shrink-0">
+          <Logo variant="light" className="h-12 transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />
+        </NavLink>
+
+        <nav ref={navRef} aria-label="Principal" className="relative flex items-center rounded-full bg-white/[.07] p-1 ring-1 ring-white/10">
+          {pill && (
+            <span aria-hidden className="absolute bottom-1 top-1 rounded-full bg-sol shadow-[0_4px_14px_-4px_rgb(244_176_0/.7)] transition-[left,width] duration-500 ease-[cubic-bezier(.3,1.3,.5,1)]"
+              style={{ left: pill.left, width: pill.width }} />
+          )}
+          {NAV.map((n) => {
+            const on = isActive(n)
+            const Icon = n.icon
+            return (
+              <NavLink key={n.to} to={n.to} end={n.end} aria-current={on ? 'page' : undefined}
+                className={cn('group relative z-10 flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-colors duration-300 lg:px-4',
+                  on ? 'text-mata-900' : 'text-areia-50/85 hover:bg-white/10 hover:text-white')}>
+                <Icon size={18} strokeWidth={on ? 2.2 : 1.9} className="hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 lg:block" />
+                {n.label}
+              </NavLink>
+            )
+          })}
         </nav>
+
         <div className="ml-auto flex items-center gap-2">
-          {pathname !== '/' && pathname !== '/busca' && <SearchBox size="sm" className="w-72 text-grafite lg:w-80" placeholder="Buscar no BoraSamuca" />}
-          <NavLink to="/favoritos" aria-label="Favoritos" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"><IconHeart size={21} /></NavLink>
+          {pathname !== '/' && pathname !== '/busca' && (
+            <>
+              <SearchBox size="sm" className="hidden w-64 text-grafite lg:block xl:w-80" placeholder="Buscar no BoraSamuca" />
+              <NavLink to="/busca" aria-label="Buscar" className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-white/15 transition hover:bg-white/10 lg:hidden"><IconSearch size={20} /></NavLink>
+            </>
+          )}
+          <NavLink to="/favoritos" aria-label={`Favoritos (${favs.length})`}
+            className={({ isActive: on }) => cn('group relative flex h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold ring-1 transition xl:px-4',
+              on ? 'bg-sol text-mata-900 ring-sol' : 'ring-white/15 hover:bg-white/10 hover:ring-white/30')}>
+            <IconHeart size={20} className="transition-transform duration-300 group-hover:scale-110" />
+            <span className="hidden xl:inline">Favoritos</span>
+            {favs.length > 0 && (
+              <span key={favs.length} className="anim-pop absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-sol px-1 text-[11px] font-bold text-mata-900 ring-2 ring-mata">
+                {favs.length}
+              </span>
+            )}
+          </NavLink>
         </div>
       </div>
+      <div className="trail pointer-events-none absolute inset-x-0 bottom-0 opacity-40" aria-hidden />
     </header>
   )
 }
