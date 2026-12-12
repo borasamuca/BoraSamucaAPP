@@ -93,3 +93,28 @@
 }
 
 @utility action-tile { @apply text-center flex min-h-16 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-areia-300 bg-white/70 px-2 py-2 text-xs font-semibold text-mata transition hover:border-mata hover:bg-white disabled:opacity-60; }
+
+/* ---------- Animações (leves; somem para quem pede "reduzir movimento") ---------- */
+@keyframes bs-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes bs-pop { 0% { transform: scale(1); } 35% { transform: scale(1.4); } 65% { transform: scale(.88); } 100% { transform: scale(1); } }
+@keyframes bs-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 70% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+@keyframes bs-toast { from { opacity: 0; transform: translateY(14px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes bs-mountain { from { opacity: 0; transform: translateY(10px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+
+/* Cards que surgem ao rolar a página */
+.js-reveal [data-reveal]:not([data-revealed]) { opacity: 0; }
+.js-reveal [data-reveal][data-revealed] { animation: bs-rise .6s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards; }
+
+/* Entrada da saudação do Início, em sequência */
+.anim-rise { animation: bs-rise .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; }
+.anim-mountain { animation: bs-mountain .8s cubic-bezier(.2, .7, .2, 1) 250ms backwards; }
+.anim-pop { animation: bs-pop .45s ease-out; }
+.anim-hop { animation: bs-hop .45s ease-out; }
+.anim-toast { animation: bs-toast .3s cubic-bezier(.2, .7, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal]:not([data-revealed]) { opacity: 1; }
+}
+
+/* Card que "levanta" ao passar o mouse e afunda de leve ao tocar */
+@utility lift { @apply transition-[translate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_2px_4px_rgb(31_31_31/.06),0_16px_32px_-10px_rgb(30_58_46/.35)] active:scale-[.98]; }

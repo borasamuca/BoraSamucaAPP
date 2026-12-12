@@ -49,12 +49,12 @@ export default function Home() {
           </div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
-              <p className="mt-1 text-[15px] text-grafite/80 md:text-xl">Encontre os melhores lugares para você ir!</p>
+              <h1 className="anim-rise text-[26px] font-extrabold leading-tight text-mata md:text-5xl">Olá! Bora viajar?</h1>
+              <p className="anim-rise mt-1 text-[15px] text-grafite/80 md:text-xl" style={{ '--d': '90ms' } as React.CSSProperties}>Encontre os melhores lugares para você ir!</p>
             </div>
-            <img src={montanha} alt="" aria-hidden className="h-11 w-auto shrink-0 md:h-16" />
+            <img src={montanha} alt="" aria-hidden className="anim-mountain h-11 w-auto shrink-0 md:h-16" />
           </div>
-          <SearchBox className="mt-5 md:mt-8 md:max-w-2xl" />
+          <div className="anim-rise" style={{ '--d': '180ms' } as React.CSSProperties}><SearchBox className="mt-5 md:mt-8 md:max-w-2xl" /></div>
         </div>
       </section>
 
@@ -90,8 +90,8 @@ export default function Home() {
               {(cats.data ?? Array.from({ length: 9 }, () => null)).map((c, i) => (
                 <li key={c?.id ?? i} className="shrink-0">
                   {c ? (
-                    <Link to={`/explorar?categoria=${c.slug}`} className="group flex w-[76px] flex-col items-center gap-1.5 text-center md:w-full">
-                      <span className="grid h-[68px] w-[68px] place-items-center rounded-2xl border border-areia-300 bg-areia-50 text-mata shadow-card transition group-hover:-translate-y-0.5 group-hover:border-mata group-hover:bg-mata group-hover:text-sol">
+                    <Link to={`/explorar?categoria=${c.slug}`} data-reveal className="group flex w-[76px] flex-col items-center gap-1.5 text-center md:w-full">
+                      <span className="grid h-[68px] w-[68px] place-items-center rounded-2xl border border-areia-300 bg-areia-50 text-mata shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:rotate-[-4deg] group-hover:border-mata group-active:scale-90 group-hover:bg-mata group-hover:text-sol">
                         <CategoryIcon name={c.icone} size={30} />
                       </span>
                       <span className="text-[11.5px] font-semibold leading-tight text-grafite/85">{c.nome}</span>

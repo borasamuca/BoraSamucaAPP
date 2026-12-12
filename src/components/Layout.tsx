@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { usePageTransition, useScrollReveal } from '../hooks/useMotion'
 import { isDemoMode } from '../lib/config'
 import { cn } from '../lib/utils'
 import { IconBulb, IconCompass, IconFacebook, IconHeart, IconHome, IconInstagram, IconMap, IconMore, IconTiktok, IconYoutube } from './Icons'
@@ -35,7 +36,7 @@ function DesktopHeader() {
               className={cn('relative rounded-full px-3.5 py-2 text-sm font-semibold transition hover:bg-white/10', isActive(n) ? 'text-sol' : 'text-areia-50/90')}
               aria-current={isActive(n) ? 'page' : undefined}>
               {n.label}
-              {isActive(n) && <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] rounded-full bg-sol" aria-hidden />}
+              <span className={cn('absolute inset-x-3.5 -bottom-0.5 h-[3px] origin-center rounded-full bg-sol transition-transform duration-300', isActive(n) ? 'scale-x-100' : 'scale-x-0')} aria-hidden />
             </NavLink>
           ))}
         </nav>
@@ -60,9 +61,9 @@ function BottomNav() {
             <li key={n.to}>
               <NavLink to={n.to} end={n.end} aria-current={on ? 'page' : undefined}
                 className={cn('flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition', on ? 'text-mata' : 'text-grafite/55')}>
-                <Icon size={23} strokeWidth={on ? 2.2 : 1.8} />
+                <span key={on ? 'on' : 'off'} className={on ? 'anim-hop' : ''}><Icon size={23} strokeWidth={on ? 2.2 : 1.8} /></span>
                 <span>{n.label}</span>
-                <span className={cn('h-[3px] w-6 rounded-full transition', on ? 'bg-sol' : 'bg-transparent')} aria-hidden />
+                <span className={cn('h-[3px] rounded-full bg-sol transition-all duration-300', on ? 'w-6 opacity-100' : 'w-0 opacity-0')} aria-hidden />
               </NavLink>
             </li>
           )
@@ -81,6 +82,9 @@ function ScrollToTop() {
 export function Layout() {
   const { pathname } = useLocation()
   const fullBleed = pathname === '/mapa'
+  const mainRef = useRef<HTMLElement>(null)
+  useScrollReveal(mainRef)
+  usePageTransition(mainRef)
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[3000] focus:rounded-full focus:bg-sol focus:px-4 focus:py-2 focus:font-semibold">
@@ -93,7 +97,7 @@ export function Layout() {
           Versão de demonstração · os conteúdos marcados como “Demonstração” ainda não foram verificados
         </div>
       )}
-      <main id="conteudo" className={cn('flex-1', fullBleed ? '' : 'pb-safe')}>
+      <main id="conteudo" ref={mainRef} className={cn('flex-1', fullBleed ? '' : 'pb-safe')}>
         <Outlet />
       </main>
       {!fullBleed && <Footer />}
