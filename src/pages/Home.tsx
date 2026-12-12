@@ -12,7 +12,7 @@ import { useQuery } from '../hooks/useQuery'
 import { api } from '../services/api'
 import montanha from '../assets/montanha.png'
 
-const SEARCH_HINTS = ['cachoeiras...', 'estradas cênicas...', 'praias...', 'trilhas...', 'cidades históricas...', 'mirantes...']
+const SEARCH_HINTS = ['cachoeiras...', 'praias...', 'trilhas...', 'montanhas...', 'cidades...', 'estradas...']
 
 export default function Home() {
   const { data: cfg } = useConfig()
