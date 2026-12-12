@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { prefersReducedMotion, useOnScroll } from '../hooks/useMotion'
 import type { Favorito } from '../hooks/useFavorites'
 import type { Imagem } from '../types'
 import { FavoriteButton, ShareButton } from './Actions'
@@ -11,9 +13,18 @@ export function DetailHero({ image, seed, icon, label, fav, shareText, fallback 
 }) {
   const navigate = useNavigate()
   const back = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate(fallback))
+  // Profundidade: a foto desce mais devagar que a página ao rolar
+  const photo = useRef<HTMLDivElement>(null)
+  useOnScroll(() => {
+    const el = photo.current
+    if (!el || window.scrollY > 700) return
+    el.style.translate = `0 ${Math.round(window.scrollY * 0.3)}px`
+  }, !prefersReducedMotion())
   return (
     <div className="relative h-[46vh] max-h-[520px] min-h-[280px] w-full overflow-hidden md:mx-auto md:mt-6 md:h-[440px] md:max-w-6xl md:rounded-3xl">
-      <Img image={image} seed={seed} icon={icon} label={label} eager />
+      <div ref={photo} className="absolute inset-x-0 -top-[140px] bottom-0 will-change-transform">
+        <Img image={image} seed={seed} icon={icon} label={label} eager className="anim-kenburns" />
+      </div>
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-grafite/50 to-transparent" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3 md:p-4">
         <button onClick={back} aria-label="Voltar" className="grid h-10 w-10 place-items-center rounded-full bg-grafite/35 text-white backdrop-blur-md hover:bg-grafite/50"><IconArrowLeft size={20} /></button>
