@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { prefersReducedMotion, useOnScroll } from '../hooks/useMotion'
-import { ReadingRoad } from './ReadingRoad'
 import type { Favorito } from '../hooks/useFavorites'
 import type { Imagem } from '../types'
 import { FavoriteButton, ShareButton } from './Actions'
@@ -22,8 +21,6 @@ export function DetailHero({ image, seed, icon, label, fav, shareText, fallback 
     el.style.translate = `0 ${Math.round(window.scrollY * 0.3)}px`
   }, !prefersReducedMotion())
   return (
-    <>
-    <ReadingRoad />
     <div className="relative h-[46vh] max-h-[520px] min-h-[280px] w-full overflow-hidden md:mx-auto md:mt-6 md:h-[440px] md:max-w-6xl md:rounded-3xl">
       <div ref={photo} className="absolute inset-x-0 -top-[140px] bottom-0 will-change-transform">
         <Img image={image} seed={seed} icon={icon} label={label} eager className="anim-kenburns" />
@@ -38,6 +35,5 @@ export function DetailHero({ image, seed, icon, label, fav, shareText, fallback 
       </div>
       {image?.credito && <span className="absolute bottom-8 right-3 rounded bg-grafite/50 px-2 py-0.5 text-[10px] text-white/90 md:bottom-3">Foto: {image.credito}</span>}
     </div>
-    </>
   )
 }
