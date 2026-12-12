@@ -37,7 +37,7 @@ function DesktopHeader() {
   const [hover, setHover] = useState<{ left: number; width: number } | null>(null)
   useLayoutEffect(() => {
     const update = () => {
-      const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
+      const el = navRef.current?.querySelector<HTMLElement>('[data-active]')
       setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
     }
     update()
@@ -67,7 +67,7 @@ function DesktopHeader() {
             const on = isActive(n)
             const Icon = n.icon
             return (
-              <NavLink key={n.to} to={n.to} end={n.end} aria-current={on ? 'page' : undefined}
+              <NavLink key={n.to} to={n.to} end={n.end} aria-current={on ? 'page' : undefined} data-active={on ? '' : undefined}
                 onMouseEnter={(e) => setHover({ left: e.currentTarget.offsetLeft, width: e.currentTarget.offsetWidth })}
                 onFocus={(e) => setHover({ left: e.currentTarget.offsetLeft, width: e.currentTarget.offsetWidth })}
                 onBlur={() => setHover(null)}
